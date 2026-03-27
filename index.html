@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SwiftParcel — Book a Delivery</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div class="page-wrapper">
+
+    <!-- Left panel -->
+    <aside class="side-panel">
+        <div class="brand">
+            <div class="brand-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                    <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/>
+                    <polyline points="3.27 6.96 12 12.01 20.73 6.96"/>
+                    <line x1="12" y1="22.08" x2="12" y2="12"/>
+                </svg>
+            </div>
+            <span class="brand-name">SwiftParcel</span>
+        </div>
+
+        <div class="side-content">
+            <h1 class="side-headline">Ship it.<br>Track it.<br>Done.</h1>
+            <p class="side-sub">Fast, reliable parcel delivery across India. Book in under 2 minutes.</p>
+        </div>
+
+        <div class="delivery-badges">
+            <div class="badge">
+                <div class="badge-dot dot-fast"></div>
+                <div>
+                    <div class="badge-title">Two-Day</div>
+                    <div class="badge-desc">Express delivery</div>
+                </div>
+            </div>
+            <div class="badge">
+                <div class="badge-dot dot-std"></div>
+                <div>
+                    <div class="badge-title">Standard</div>
+                    <div class="badge-desc">3–5 business days</div>
+                </div>
+            </div>
+            <div class="badge">
+                <div class="badge-dot dot-reg"></div>
+                <div>
+                    <div class="badge-title">Regular Post</div>
+                    <div class="badge-desc">Economy option</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="side-footer">© 2025 SwiftParcel</div>
+    </aside>
+
+    <!-- Right panel / form -->
+    <main class="form-panel">
+        <div class="form-card">
+            <div class="form-header">
+                <p class="form-eyebrow">New Booking</p>
+                <h2 class="form-title">Parcel Details</h2>
+            </div>
+
+            <form id="bookingForm" novalidate>
+
+                <div class="field-row">
+                    <div class="field-group">
+                        <label for="name">Full Name</label>
+                        <div class="input-wrap">
+                            <svg class="input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>
+                            <input type="text" id="name" placeholder="e.g. Anmol Sharma" required autocomplete="name">
+                        </div>
+                        <span class="field-error" id="nameError"></span>
+                    </div>
+
+                    <div class="field-group">
+                        <label for="phone">Phone Number</label>
+                        <div class="input-wrap">
+                            <svg class="input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M22 16.92v3a2 2 0 0 1-2.18 2A19.79 19.79 0 0 1 11.61 19a19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 3.09 4.18 2 2 0 0 1 5.09 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L9.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                            <input type="tel" id="phone" placeholder="10-digit mobile number" required autocomplete="tel">
+                        </div>
+                        <span class="field-error" id="phoneError"></span>
+                    </div>
+                </div>
+
+                <div class="field-group">
+                    <label for="pickup">Pickup Address</label>
+                    <div class="input-wrap textarea-wrap">
+                        <svg class="input-icon icon-top" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="10" r="3"/><path d="M12 2a8 8 0 0 1 8 8c0 5.25-8 13-8 13S4 15.25 4 10a8 8 0 0 1 8-8z"/></svg>
+                        <textarea id="pickup" placeholder="Door No., Street, City, PIN" required></textarea>
+                    </div>
+                    <span class="field-error" id="pickupError"></span>
+                </div>
+
+                <div class="field-group">
+                    <label for="drop">Drop Address</label>
+                    <div class="input-wrap textarea-wrap">
+                        <svg class="input-icon icon-top" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 22s-8-7.75-8-13a8 8 0 1 1 16 0c0 5.25-8 13-8 13z"/><circle cx="12" cy="9" r="2.5" fill="currentColor" stroke="none"/></svg>
+                        <textarea id="drop" placeholder="Door No., Street, City, PIN" required></textarea>
+                    </div>
+                    <span class="field-error" id="dropError"></span>
+                </div>
+
+                <div class="field-group">
+                    <label for="delivery">Delivery Type</label>
+                    <div class="input-wrap select-wrap">
+                        <svg class="input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="1" y="3" width="15" height="13" rx="1"/><path d="M16 8h4l3 5v3h-7V8z"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
+                        <select id="delivery" required>
+                            <option value="">Select delivery type</option>
+                            <option value="two-day">⚡ Two-Day Express</option>
+                            <option value="standard">📦 Standard (3–5 days)</option>
+                            <option value="regular">✉️ Regular Post</option>
+                        </select>
+                        <svg class="select-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+                    </div>
+                    <span class="field-error" id="deliveryError"></span>
+                </div>
+
+                <button type="submit" id="submitBtn">
+                    <span class="btn-text">Book Parcel</span>
+                    <svg class="btn-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                </button>
+
+            </form>
+
+            <!-- Success state -->
+            <div id="successMessage" class="success-card hidden">
+                <div class="success-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                </div>
+                <h3>Booking Confirmed!</h3>
+                <p>Your parcel has been successfully booked. You'll receive a confirmation shortly.</p>
+                <button id="resetBtn" class="reset-btn">Book Another Parcel</button>
+            </div>
+        </div>
+    </main>
+</div>
+
+<script>
+const form = document.getElementById("bookingForm");
+const successMessage = document.getElementById("successMessage");
+const resetBtn = document.getElementById("resetBtn");
+
+function showError(fieldId, msg) {
+    const el = document.getElementById(fieldId + "Error");
+    const input = document.getElementById(fieldId);
+    if (el) el.textContent = msg;
+    if (input) input.classList.add("invalid");
+}
+
+function clearErrors() {
+    document.querySelectorAll(".field-error").forEach(e => e.textContent = "");
+    document.querySelectorAll(".invalid").forEach(e => e.classList.remove("invalid"));
+}
+
+form.addEventListener("submit", function(e) {
+    e.preventDefault();
+    clearErrors();
+
+    const name = document.getElementById("name").value.trim();
+    const phone = document.getElementById("phone").value.trim();
+    const pickup = document.getElementById("pickup").value.trim();
+    const drop = document.getElementById("drop").value.trim();
+    const delivery = document.getElementById("delivery").value;
+
+    let hasError = false;
+
+    if (!/^[a-zA-Z ]{3,}$/.test(name)) {
+        showError("name", "Enter a valid name (letters only, min 3 characters)");
+        hasError = true;
+    }
+    if (!/^[6-9][0-9]{9}$/.test(phone)) {
+        showError("phone", "Enter a valid 10-digit Indian mobile number");
+        hasError = true;
+    }
+    if (pickup.length < 5) {
+        showError("pickup", "Pickup address must be at least 5 characters");
+        hasError = true;
+    }
+    if (drop.length < 5) {
+        showError("drop", "Drop address must be at least 5 characters");
+        hasError = true;
+    }
+    if (!delivery) {
+        showError("delivery", "Please select a delivery type");
+        hasError = true;
+    }
+
+    if (!hasError) {
+        form.classList.add("hidden");
+        successMessage.classList.remove("hidden");
+        successMessage.classList.add("show");
+    }
+});
+
+resetBtn.addEventListener("click", function() {
+    form.reset();
+    clearErrors();
+    successMessage.classList.remove("show");
+    successMessage.classList.add("hidden");
+    form.classList.remove("hidden");
+});
+
+// Live validation feedback
+document.querySelectorAll("input, textarea, select").forEach(el => {
+    el.addEventListener("input", function() {
+        this.classList.remove("invalid");
+        const errEl = document.getElementById(this.id + "Error");
+        if (errEl) errEl.textContent = "";
+    });
+});
+</script>
+
+</body>
+</html>
